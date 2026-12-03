@@ -134,7 +134,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_type']) && $_POS
             $jobSuccess = true;
 
             // Email Notification to hiring team
-            $to      = defined('CAREER_EMAIL') ? CAREER_EMAIL : 'hire.care.cwc@gmail.com';
+            $to      = defined('CAREER_EMAIL') ? CAREER_EMAIL : 'hire.care.cwc@gmail.com, care.cwc@gmail.com';
             $subject = "💼 New Job Application — " . $name . " (" . $profileName . ")";
             $body    = "You have received a new job application on carecwc.com\n\n" . $fullMessage . "\n";
             $body   .= "Submitted on: " . date('d M Y, h:i A') . "\n";
@@ -142,7 +142,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_type']) && $_POS
             $headers  = "From: CARE Website <no-reply@carecwc.com>\r\n";
             $headers .= "Reply-To: " . $email . "\r\n";
             $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-            @mail($to, $subject, $body, $headers);
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+            @mail($to, $subject, $body, $headers, "-f no-reply@carecwc.com");
         } else {
             $jobErrors[] = "Something went wrong saving your application. Please try again or WhatsApp us.";
         }
@@ -230,7 +231,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_type']) && $_POS
             $internshipSuccess = true;
 
             // Email Notification to hiring team
-            $to      = defined('CAREER_EMAIL') ? CAREER_EMAIL : 'hire.care.cwc@gmail.com';
+            $to      = defined('CAREER_EMAIL') ? CAREER_EMAIL : 'hire.care.cwc@gmail.com, care.cwc@gmail.com';
             $subject = "🎓 New Internship Request — " . $name . " (" . $college . ")";
             $body    = "You have received a new internship request on carecwc.com\n\n" . $fullMessage . "\n";
             $body   .= "Submitted on: " . date('d M Y, h:i A') . "\n";
@@ -238,7 +239,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_type']) && $_POS
             $headers  = "From: CARE Website <no-reply@carecwc.com>\r\n";
             $headers .= "Reply-To: " . $email . "\r\n";
             $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-            @mail($to, $subject, $body, $headers);
+            $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
+            @mail($to, $subject, $body, $headers, "-f no-reply@carecwc.com");
         } else {
             $internshipErrors[] = "Something went wrong saving your request. Please try again or WhatsApp us.";
         }
